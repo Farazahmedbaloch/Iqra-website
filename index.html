@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Iqra’s Magic Website</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: "Comic Sans MS", cursive;
+  background: linear-gradient(to right, #ffe6f0, #fff7cc);
+  text-align: center;
+  overflow-x: hidden;
+}
+
+h1 {
+  color: #ff3399;
+  margin-top: 30px;
+}
+
+.box {
+  background: white;
+  margin: 20px auto;
+  padding: 20px;
+  width: 85%;
+  max-width: 400px;
+  border-radius: 20px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+button {
+  padding: 14px 22px;
+  font-size: 18px;
+  background: #ff66b2;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ff3399;
+}
+
+.star {
+  position: fixed;
+  top: -10px;
+  color: gold;
+  font-size: 20px;
+  animation: fall 5s linear infinite;
+}
+
+@keyframes fall {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(100vh); }
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎀 Welcome Iqra 🎀</h1>
+<p>This website is a special gift from Mama 💖</p>
+
+<div class="box">
+  <h2>✨ Magic Button ✨</h2>
+  <button onclick="magic()">Click Me!</button>
+  <p id="magicText"></p>
+</div>
+
+<div class="box">
+  <h2>😄 Smile Counter</h2>
+  <button onclick="smile()">I Smiled!</button>
+  <p>I smiled <span id="count">0</span> times today 😊</p>
+</div>
+
+<div class="box">
+  <h2>🎶 Happy Music</h2>
+  <button onclick="playMusic()">Play Music</button>
+  <audio id="music">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3">
+  </audio>
+</div>
+
+<script>
+alert("🎉 Surprise Iqra! This magical website is just for you 💖");
+
+function magic() {
+  document.getElementById("magicText").innerHTML =
+  "🌈 You are smart, kind, and amazing, Iqra! ⭐";
+}
+
+let c = 0;
+function smile() {
+  c++;
+  document.getElementById("count").innerText = c;
+}
+
+function playMusic() {
+  document.getElementById("music").play();
+}
+
+// Falling stars
+for (let i = 0; i < 20; i++) {
+  let star = document.createElement("div");
+  star.innerHTML = "⭐";
+  star.className = "star";
+  star.style.left = Math.random() * 100 + "vw";
+  star.style.animationDelay = Math.random() * 5 + "s";
+  document.body.appendChild(star);
+}
+</script>
+
+</body>
+</html>
